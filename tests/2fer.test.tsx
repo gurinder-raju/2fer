@@ -473,17 +473,17 @@ test('the settings pane and the command choose the model', async ($, on) => {
   expect((await ui.find({ key: 'model-haiku' }))?.text).toBe('● Haiku 5.5')
   await ui.unmount()
 
-  expect((await $.command.run({ command: '2fer', args: 'model opus' })).text).toContain('2fer now uses Opus 5.5.')
+  expect((await $.command.run({ command: '2fer', args: 'model opus' })).text).toContain('2fer now uses Opus 5.6.')
   expect((await $.command.run({ command: '2fer', args: 'model nonsense' })).text).toBe("2fer's models: opus, sonnet, haiku, none.")
   const again = await $.ui.mount({ ...SETTINGS_PANE, surface: 'terminal' })
-  expect((await again.find({ key: 'model-opus' }))?.text).toBe('● Opus 5.5')
+  expect((await again.find({ key: 'model-opus' }))?.text).toBe('● Opus 5.6')
   await again.unmount()
 
   // The next note goes to the chosen model.
   await $.prompt.submit({ text: SAID, origin: { kind: 'sdk' } })
   await clock.settle()
   expect(asked.length).toBe(1)
-  expect(asked[0].model).toBe('claude-opus-5-5')
+  expect(asked[0].model).toBe('claude-opus-5-6')
 })
 
 test('short, typed and plugin-sent messages get no note', async ($, on) => {
@@ -783,7 +783,7 @@ test('/2fer opens the week: its scores, the picked habit week by week, what kept
   await ui.press({ key: 'habit-point' })
   expect(asked.length).toBe(1)
   expect(asked[0]).toContain('- The ask comes last.')
-  expect(how[0]).toEqual({ model: 'claude-opus-5-5', effort: 'medium' })
+  expect(how[0]).toEqual({ model: 'claude-opus-5-6', effort: 'medium' })
   expect(await text(/^You save the ask/)).toBe('You save the ask for the end.')
   expect(await text(/^Say the ask in/)).toBe('Say the ask in your first sentence.')
   expect((await ui.find({ type: 'Svg' }))?.props.alt).toBe('Buried point by week: Oct 16 2.0, Oct 23 4.0')

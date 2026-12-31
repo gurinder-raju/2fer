@@ -94,7 +94,7 @@ Each note is one request to the model you choose. Claude Code makes it with the 
 | Model | What a note uses |
 |---|---|
 | Sonnet 5.5 (default) | about 3,000 tokens for 50 words and 4,000 for 300 |
-| Opus 5.5 | about the same tokens, at twice the price |
+| Opus 5.6 | about the same tokens, at twice the price |
 | Haiku 5.5 | about the same tokens, at a twentieth of the price |
 | No model | nothing: fillers and hedging only, with no rewrite or 2fer |
 

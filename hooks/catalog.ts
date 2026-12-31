@@ -208,8 +208,8 @@ export type Model = {
 export const MODELS: readonly Model[] = [
   {
     id: 'opus',
-    name: 'Opus 5.5',
-    model: 'claude-opus-5-5',
+    name: 'Opus 5.6',
+    model: 'claude-opus-5-6',
     about: 'The most careful judge, at twice the price of Sonnet.',
   },
   {
